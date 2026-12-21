@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Career AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #222;
+        }
+
+        nav {
+            background: #111827;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #a78bfa;
+        }
+
+        .hero {
+            min-height: 480px;
+            padding: 100px 8%;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: white;
+            color: #5b21b6;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #312e81;
+        }
+
+        .section-description {
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #5b21b6;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .analyzer {
+            background: white;
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 20px 0 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .flash {
+            max-width: 800px;
+            margin: 15px auto;
+            padding: 15px;
+            background: #ede9fe;
+            color: #5b21b6;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="logo">
+        Smart Career <span>AI</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">Home</a>
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('profile') }}">My Profile</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('change_password') }}">Change Password</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+{% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+        <div class="flash">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+
+<section class="hero">
+
+    <h1>Smart Career AI</h1>
+
+    <p>
+        Analyze your skills, discover your skill gaps,
+        calculate your job readiness score and prepare
+        yourself for your dream career.
+    </p>
+
+    {% if session.get('user_id') %}
+
+        <a href="#analyzer" class="hero-btn">
+            Analyze Your Skills
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('register') }}" class="hero-btn">
+            Get Started
+        </a>
+
+    {% endif %}
+
+</section>
+
+
+<section class="section">
+
+    <h2>Our Features</h2>
+
+    <p class="section-description">
+        Everything you need to understand your job readiness.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <h3>Skill Matching</h3>
+            <p>Compare your existing skills with job requirements.</p>
+        </div>
+
+        <div class="card">
+            <h3>Readiness Score</h3>
+            <p>Calculate your job readiness percentage.</p>
+        </div>
+
+        <div class="card">
+            <h3>Skill Gap Analysis</h3>
+            <p>Identify the skills you are missing.</p>
+        </div>
+
+        <div class="card">
+            <h3>Learning Recommendations</h3>
+            <p>Get suggestions to improve your skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>Analysis History</h3>
+            <p>View your previous job readiness analyses.</p>
+        </div>
+
+        <div class="card">
+            <h3>PDF Reports</h3>
+            <p>Download your job readiness report.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+{% if session.get('user_id') %}
+
+<section class="section" id="analyzer">
+
+    <h2>Analyze Your Skills</h2>
+
+    <p class="section-description">
+        Enter your skills and the job description below.
+    </p>
+
+    <div class="analyzer">
+
+        <form action="{{ url_for('analyze') }}" method="POST">
+
+            <label>Your Skills</label>
+
+            <textarea
+                name="candidate_skills"
+                placeholder="Example: Python, SQL, HTML, CSS, Flask, Git"
+                required></textarea>
+
+            <label>Job Description</label>
+
+            <textarea
+                name="job_description"
+                placeholder="Paste the job description here..."
+                required></textarea>
+
+            <button type="submit">
+                Analyze My Skills
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="section">
+
+    <h2>Start Your Career Journey</h2>
+
+    <p class="section-description">
+        Register or login to access the Smart Career AI analyzer.
+    </p>
+
+    <a href="{{ url_for('login') }}" class="hero-btn"
+       style="background:#5b21b6;color:white;">
+        Login to Analyze
+    </a>
+
+</section>
+
+{% endif %}
+
+
+<footer>
+
+    <p>© 2026 Smart Career AI | Built with Python Flask</p>
+
+</footer>
+
+</body>
+</html>
