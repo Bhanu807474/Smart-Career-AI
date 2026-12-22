@@ -1,3 +1,5 @@
+import os
+
 from flask import (
     Flask, render_template, request, redirect,
     url_for, session, flash, make_response
@@ -29,7 +31,12 @@ from database import (
 
 
 app = Flask(__name__)
-app.secret_key = "smart_career_ai_secret_key_2026"
+
+# Secure secret key for local and production environments
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "development_secret_key"
+)
 
 create_database()
 
@@ -397,7 +404,10 @@ def forgot_password():
 
             print("PASSWORD RESET LINK:", reset_url)
 
-        flash("If the account exists, a reset link has been generated. Check the application terminal.")
+        flash(
+            "If the account exists, a reset link has been generated. "
+            "Check the application terminal."
+        )
 
     return render_template("forgot_password.html")
 
@@ -452,4 +462,8 @@ def reset_password(token):
 # RUN APPLICATION
 if __name__ == "__main__":
 
-    app.run(debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
